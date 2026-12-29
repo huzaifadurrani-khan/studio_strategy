@@ -58,4 +58,6 @@ The latest report is `qa/QA-4.0.md`.
 
 ## Put it online
 
-Upload everything except `src/`, `qa/`, `build.js`, `serve.js` and the `.md` files to any web host. No server software is needed. `404.html` expects the site to be at the root of its domain.
+Upload everything except `src/`, `qa/`, `build.js`, `serve.js` and the `.md` files to any web host. No server software is needed. The site is published with GitHub Pages from the `main` branch, at https://huzaifadurrani-khan.github.io/studio_strategy/. Every push to `main` updates it.
+
+If the site moves to a domain of its own, change `base` in `src/site.js` to `/` and build again. Only the 404 page depends on it.

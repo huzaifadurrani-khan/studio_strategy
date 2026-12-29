@@ -46,7 +46,7 @@ ${footer(p.url)}`;
   if (missing.length) throw new Error(`${p.url}: no symbol for ${missing}`);
   const depth = p.url.split('/').length - 2;
   // The 404 page can be shown at any address, so its links must be absolute
-  const root = p.absolute ? '/' : '../'.repeat(depth) || './';
+  const root = p.absolute ? site.base : '../'.repeat(depth) || './';
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

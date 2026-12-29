@@ -6,6 +6,7 @@ const root = path.join(__dirname, '..');
 const skip = new Set(['src', 'art', 'qa', 'node_modules', '.playwright-cli', 'options', '_version-2', '_version-3']);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (skip.has(e.name) ? [] : walk(path.join(dir, e.name))) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
 const pages = walk(root);
+const { base } = require('../src/site');
 const problems = [];
 const titles = new Map();
 const linked = new Set();
@@ -26,7 +27,7 @@ for (const [file, html] of cache) {
     links++;
     if (/^(https?:|mailto:)/.test(raw)) continue;
     const [target, hash] = raw.split('#');
-    const to = !target ? file : target.startsWith('/') ? path.join(root, target) : path.resolve(path.dirname(file), target);
+    const to = !target ? file : target.startsWith(base) ? path.join(root, target.slice(base.length)) : path.resolve(path.dirname(file), target);
     if (!fs.existsSync(to) || !fs.statSync(to).isFile()) { bad(`broken link ${raw}`); continue; }
     if (to !== file) linked.add(to);
     if (hash && to.endsWith('.html') && !idsOf(cache.get(to)).includes(hash)) bad(`no "${hash}" on ${raw}`);

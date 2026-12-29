@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.1 – 2026-12-29
+
+- Published with GitHub Pages. The 404 page now finds its styles and links there.
+
 ## 4.0 – 2026-12-29
 
 - New dark design on all 55 pages, chosen from three options: black and orange, large condensed headlines, square corners, photos that fade into the page.

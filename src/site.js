@@ -16,6 +16,8 @@ const links = list => list.map(([t, h]) => [t, h]);
 module.exports = {
   // Replace this before the site goes live. The forms are addressed to it.
   email: 'hello@huzaifakhan.example',
+  // The folder the site is served from. With a domain of its own, change this to '/'.
+  base: '/studio_strategy/',
   themeColor: '#0b0a0d',
   headingFont: 'big-shoulders-display.woff2',
   services,
