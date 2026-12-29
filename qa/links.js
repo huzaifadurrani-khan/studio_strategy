@@ -23,11 +23,17 @@ for (const [file, html] of cache) {
   titles.set(title, name);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) bad('should have exactly one h1');
   if (/undefined|\[object|NaN|\{\{/.test(html)) bad('contains a template mistake');
-  for (const [, , raw] of html.matchAll(/(href|src)="([^"]*)"/g)) {
+  const addresses = [...html.matchAll(/(?:href|src)="([^"]*)"/g)].map(m => m[1]);
+  for (const [, set] of html.matchAll(/srcset="([^"]*)"/g)) addresses.push(...set.split(',').map(x => x.trim().split(' ')[0]));
+  for (const raw of addresses) {
+    if (raw.startsWith('/') && !raw.startsWith(base)) bad(`address leaves the site's folder: ${raw}`);
     links++;
     if (/^(https?:|mailto:)/.test(raw)) continue;
     const [target, hash] = raw.split('#');
-    const to = !target ? file : target.startsWith(base) ? path.join(root, target.slice(base.length)) : path.resolve(path.dirname(file), target);
+    if (/\.html$|(^|\/)index$/.test(target)) bad(`link shows .html or index: ${raw}`);
+    const found = !target ? file : target.startsWith(base) ? path.join(root, target.slice(base.length)) : path.resolve(path.dirname(file), target);
+    // Links have no ".html": a folder means its index page, a name without an ending means a page
+    const to = target && /(^|\/)\.{0,2}\/?$/.test(target) ? path.join(found, 'index.html') : path.extname(found) ? found : found + '.html';
     if (!fs.existsSync(to) || !fs.statSync(to).isFile()) { bad(`broken link ${raw}`); continue; }
     if (to !== file) linked.add(to);
     if (hash && to.endsWith('.html') && !idsOf(cache.get(to)).includes(hash)) bad(`no "${hash}" on ${raw}`);

@@ -10,7 +10,8 @@ async page => {
       const doc = new DOMParser().parseFromString(await (await fetch(site + u)).text(), 'text/html');
       for (const a of doc.querySelectorAll('a[href]')) {
         const to = new URL(a.getAttribute('href'), site + u);
-        const name = to.pathname.slice(1);
+        const path = to.pathname.slice(1);
+        const name = path === '' || path.endsWith('/') ? path + 'index.html' : /\.\w+$/.test(path) ? path : path + '.html';
         if (to.href.startsWith(site) && name.endsWith('.html') && !found.includes(name)) found.push(name);
       }
     }

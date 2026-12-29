@@ -60,4 +60,6 @@ The latest report is `qa/QA-4.0.md`.
 
 Upload everything except `src/`, `qa/`, `build.js`, `serve.js` and the `.md` files to any web host. No server software is needed. The site is published with GitHub Pages from the `main` branch, at https://huzaifadurrani-khan.github.io/studio_strategy/. Every push to `main` updates it.
 
+Addresses are shown without `.html`: `services/apps`, not `services/apps.html`. GitHub Pages does this by itself; another host may need a setting for it (often called "clean URLs"). Because of this, open the site with `node serve.js` and not by double-clicking a page.
+
 If the site moves to a domain of its own, change `base` in `src/site.js` to `/` and build again. Only the 404 page depends on it.

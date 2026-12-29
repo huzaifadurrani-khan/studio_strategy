@@ -9,7 +9,8 @@ http.createServer((req, res) => {
   let url;
   try { url = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
   if (base !== '/' && url.startsWith(base)) url = url.slice(base.length - 1); // the 404 page uses full addresses
-  const file = path.join(__dirname, url.endsWith('/') ? url + 'index.html' : url);
+  // Like GitHub Pages: /blog/ is blog/index.html and /services/apps is services/apps.html
+  const file = path.join(__dirname, url.endsWith('/') ? url + 'index.html' : path.extname(url) ? url : url + '.html');
   // Only page files inside the project, nothing hidden such as .git
   const allowed = file.startsWith(__dirname + path.sep) && !/[\\/]\./.test(file.slice(__dirname.length)) && types[path.extname(file)];
   const found = allowed && fs.existsSync(file);

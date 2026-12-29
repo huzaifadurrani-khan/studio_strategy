@@ -70,7 +70,10 @@ ${inner}
 </body>
 </html>
 `;
-  return html.replace(/(href|src)="\/(?!\/)/g, `$1="${root}`).replace(/ & /g, ' &amp; ');
+  // Addresses without ".html": services/apps.html becomes services/apps, blog/index.html becomes blog/
+  const clean = html.replace(/href="\/([^"#]*)\.html(#[^"]*)?"/g, (all, name, hash = '') => `href="/${name.replace(/(^|\/)index$/, '$1')}${hash}"`);
+  const sized = clean.replace(/srcset="([^"]*)"/g, (all, set) => `srcset="${set.replace(/(^|, )\//g, `$1${root}`)}"`);
+  return sized.replace(/(href|src)="\/(?!\/)/g, `$1="${root}`).replace(/ & /g, ' &amp; ');
 };
 
 const seen = new Set();
