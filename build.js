@@ -14,7 +14,7 @@ const link = ([t, h], url) => `<a href="${h}"${h === url ? ' aria-current="page"
 const menu = url => site.nav.map(g => `
         <li${current(g, url) ? ' class="current"' : ''}>${g.href ? `<a class="nav-top" href="${g.href}"${g.href === url ? ' aria-current="page"' : ''}>${g.title}</a>` : `<button type="button" class="nav-top" aria-expanded="false">${g.title}</button>
           <ul>${g.items.map(i => `<li>${link(i, url)}</li>`).join('')}</ul>`}</li>`).join('');
-const logo = '<a class="logo" href="/index.html" aria-label="Huzaifa Khan, home"><svg aria-hidden="true"><use href="#logo"/></svg>Huzaifa Khan</a>';
+const logo = '<a class="logo" href="/index.html">Huzaifa Khan</a>';
 
 const footer = url => `
 <footer class="footer"><div class="wrap">
@@ -54,19 +54,19 @@ ${footer(p.url)}`;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc}">
-<meta name="theme-color" content="#0f4637">
+<meta name="theme-color" content="${site.themeColor}">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/${site.headingFont}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/${p.home ? 'home' : 'pages'}.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-email="${site.email}">
+<body data-email="${site.email}" data-area="${p.home ? 'home' : p.url.split('/')[1]}">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">${used.map(id => symbols[id]).join('\n')}</svg>
 ${inner}
 <script src="/js/main.js" defer></script>
-<script src="/js/site.js" defer></script>
+<script src="/js/${p.home ? 'home' : 'site'}.js" defer></script>
 </body>
 </html>
 `;

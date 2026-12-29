@@ -1,13 +1,13 @@
 # Huzaifa Khan – studio website
 
-The website of Huzaifa Khan, an independent studio for websites, apps and brands. 55 pages in plain HTML, CSS and a little JavaScript. No framework, no cookies, no tracking.
+The website of Huzaifa Khan, an independent studio for websites, apps and brands. Dark, cinematic design: black and orange, large headlines, photos that fade into the page. 55 pages in plain HTML, CSS and a little JavaScript. No framework, no cookies, no tracking.
 
 ## See it
 
 From this folder:
 
 ```
-python -m http.server 8940 --bind 127.0.0.1
+node serve.js
 ```
 
 Then open http://127.0.0.1:8940/.
@@ -25,14 +25,14 @@ It needs Node.js and nothing else.
 | What | Where |
 |---|---|
 | Contact email (**replace before going live**), menu, footer links, list of services | `src/site.js` |
-| Home page | `src/home.js` |
+| Home page | `src/home.js`, `css/home.css`, `js/home.js` |
 | Audience, service, workshop, studio and legal pages | `src/pages.js` |
 | Projects, blog posts and guides | `src/articles.js` |
 | Page sections (openings, cards, forms …) | `src/blocks.js` |
 | Icons and logo | `src/symbols.html` |
 | Header, footer text and page frame | `build.js` |
-| Colours, fonts, text sizes and spaces | the variables at the top of `css/style.css` |
-| Styles of the page sections | `css/pages.css` |
+| Colours, fonts, text sizes and spaces | the variables at the top of `css/style.css` (the heading font file is also named in `src/site.js`) |
+| Styles of the inner pages | `css/pages.css` |
 
 To add a blog post, copy an entry in the `posts` list in `src/articles.js`, change its `id` and text, and build again. The list page and the topic filters update themselves.
 
@@ -54,8 +54,8 @@ playwright-cli run-code --filename=qa/check.js
 playwright-cli run-code --filename=qa/layout.js
 ```
 
-The latest report is `qa/QA-3.0.md`.
+The latest report is `qa/QA-4.0.md`.
 
 ## Put it online
 
-Upload everything except `src/`, `qa/`, `build.js` and the `.md` files to any web host. No server software is needed. `404.html` expects the site to be at the root of its domain.
+Upload everything except `src/`, `qa/`, `build.js`, `serve.js` and the `.md` files to any web host. No server software is needed. `404.html` expects the site to be at the root of its domain.

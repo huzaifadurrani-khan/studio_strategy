@@ -38,10 +38,18 @@ async page => {
   ok('photos: all loaded', await page.evaluate(() => [...document.images].every(i => i.naturalWidth > 0)));
   ok('header: stays in view', await page.locator('.header').evaluate(e => Math.round(e.getBoundingClientRect().top)) === 0);
 
-  // Questions
-  const q = page.locator('details').first();
-  await q.locator('summary').click();
-  ok('questions: open on click', await q.evaluate(e => e.open));
+  // Home page movement
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  const reel = await page.evaluate(() => { const r = document.querySelector('.reel'); return { top: r.offsetTop, run: r.offsetHeight - innerHeight }; });
+  const jump = async y => { await page.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(200); };
+  await jump(reel.top + reel.run);
+  ok('projects: the last one is in view at the end', await page.locator('.shot').last().evaluate(e => { const b = e.getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth + 1 && b.bottom <= innerHeight; }));
+  await jump(0);
+  await page.locator('.shot').nth(3).focus(); await page.keyboard.press('Tab'); await page.waitForTimeout(900);
+  ok('projects: Tab brings a project into view', await page.evaluate(() => { const b = document.activeElement.getBoundingClientRect(); return document.activeElement.matches('.shot') && b.left > -b.width / 2 && b.right < innerWidth + b.width / 2; }));
+  await page.locator('.work li a').nth(2).hover(); await page.waitForTimeout(450);
+  ok('services: the photo follows the pointer', await page.locator('.peek img').nth(2).evaluate(e => getComputedStyle(e).opacity) === '1');
+  ok('header: solid after scrolling', await page.locator('.header').evaluate(e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'));
 
   // Phone menu
   await open(390, 844);

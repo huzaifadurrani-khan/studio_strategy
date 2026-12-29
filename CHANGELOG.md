@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0 – 2026-12-29
+
+- New dark design on all 55 pages, chosen from three options: black and orange, large condensed headlines, square corners, photos that fade into the page.
+- New home page: the text lights up as you scroll, projects move past sideways, and the service photo follows the pointer. All of it stands still for visitors who ask for less motion.
+- Fonts are now Big Shoulders Display and Onest. New logo files, icon and press kit.
+- `serve.js` shows the site on this computer. It replaces Python's built-in server, which dropped files when a page loaded quickly.
+
+
 ## 3.0 – 2026-12-29
 
 - New visual design of our own: green and yellow instead of violet, new fonts (Bricolage Grotesque and Instrument Sans), a new logo, and straight, calm sections. The slanted edges, pinned colour panels, scattered logos, round badges and world clocks are gone.

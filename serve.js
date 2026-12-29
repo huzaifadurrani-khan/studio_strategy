@@ -1,0 +1,17 @@
+// Shows the site on this computer: node serve.js, then open the address it prints.
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const port = Number(process.argv[2]) || 8940;
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+http.createServer((req, res) => {
+  let url;
+  try { url = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); }
+  const file = path.join(__dirname, url.endsWith('/') ? url + 'index.html' : url);
+  // Only page files inside the project, nothing hidden such as .git
+  const allowed = file.startsWith(__dirname + path.sep) && !/[\\/]\./.test(file.slice(__dirname.length)) && types[path.extname(file)];
+  const found = allowed && fs.existsSync(file);
+  const send = found ? file : path.join(__dirname, '404.html');
+  res.writeHead(found ? 200 : 404, { 'content-type': types[path.extname(send)], 'cache-control': 'no-cache' });
+  fs.createReadStream(send).pipe(res);
+}).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/`));

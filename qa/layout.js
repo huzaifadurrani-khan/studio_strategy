@@ -26,7 +26,7 @@ async page => {
     for (const w of [320, 360, 390, 640, 768, 999, 1000, 1280, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 850 }); await page.waitForTimeout(30); views++;
       const r = await page.evaluate(() => {
-        const bad = [], shown = e => { const b = e.getBoundingClientRect(); return b.width > 1 && b.height > 1 && !e.closest('.main-nav,.skip,.visually-hidden'); };
+        const bad = [], shown = e => { const b = e.getBoundingClientRect(); return b.width > 1 && b.height > 1 && !e.closest('.main-nav,.skip,.visually-hidden,.track,.run,.hero > img'); };
         const name = e => e.tagName + ':' + (e.textContent || e.getAttribute('src') || '').trim().slice(0, 24);
         if (document.documentElement.scrollWidth > innerWidth) bad.push('page is wider than the screen');
         for (const e of document.querySelectorAll('h1,h2,h3,p,li,a,button,img,input,select,textarea,summary')) if (shown(e)) {

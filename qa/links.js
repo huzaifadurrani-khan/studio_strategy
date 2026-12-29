@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const skip = new Set(['src', 'art', 'qa', 'node_modules', '.playwright-cli']);
+const skip = new Set(['src', 'art', 'qa', 'node_modules', '.playwright-cli', 'options', '_version-2', '_version-3']);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (skip.has(e.name) ? [] : walk(path.join(dir, e.name))) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
 const pages = walk(root);
 const problems = [];
