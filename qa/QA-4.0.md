@@ -16,7 +16,6 @@ Tested in Chromium on Windows, with the site served by `serve.js`.
 
 ## Known issues
 
-- The contact address `hello@huzaifakhan.example` is a stand-in and cannot receive mail. Change it in `src/site.js`.
 - The forms open the visitor's own email app. People without one need another way to write.
 - The photos are 960 pixels wide, so the largest ones look a little soft on big screens.
 - The inner pages have the same text as the colour-block site. If both sites go online, search engines may show only one of them.

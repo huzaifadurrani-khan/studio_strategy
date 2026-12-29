@@ -24,7 +24,7 @@ It needs Node.js and nothing else.
 
 | What | Where |
 |---|---|
-| Contact email (**replace before going live**), menu, footer links, list of services | `src/site.js` |
+| Contact email, menu, footer links, list of services | `src/site.js` |
 | Home page | `src/home.js`, `css/home.css`, `js/home.js` |
 | Audience, service, workshop, studio and legal pages | `src/pages.js` |
 | Projects, blog posts and guides | `src/articles.js` |
