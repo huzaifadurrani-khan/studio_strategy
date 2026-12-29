@@ -1,7 +1,7 @@
 // Case studies, blog posts and guides, with their three list pages.
 const B = require('./blocks');
 const { ul, ol } = B;
-const page = (url, title, desc, ...parts) => ({ url, title: `${title} | Huzaifa khan`, desc, body: parts.join('\n') });
+const page = (url, title, desc, ...parts) => ({ url, title: `${title} | Huzaifa Khan`, desc, body: parts.join('\n') });
 const DATE = 'Dec 29, 2026';
 
 /* ---------- Case studies: all of them are concepts ---------- */
@@ -90,7 +90,7 @@ const blogList = page('/resources/blog/index.html', 'Blog', 'Notes on design, co
   <div class="filters" role="group" aria-label="Filter by topic"><button type="button" aria-pressed="true" data-topic="">All</button>${topics.map(t => `<button type="button" aria-pressed="false" data-topic="${t}">${t}</button>`).join('')}</div>
   <p class="visually-hidden" role="status" data-count></p>
   <div class="grid cols-3 posts">${posts.map(p => postCard(p).replace('class="card"', `class="card" data-topic="${p.topic}"`)).join('')}</div>`));
-const blogPages = posts.map((p, i) => page(postUrl(p), p.title, p.body[0].slice(0, 150).replace(/"/g, ''),
+const blogPages = posts.map((p, i) => page(postUrl(p), p.title, p.body[0].length > 155 ? p.body[0].slice(0, 155).replace(/\s+\S*$/, '…') : p.body[0],
   `<article class="article opening light plain"><div class="wrap article-head"><p class="tag">${p.topic}</p><h1>${p.title}</h1>${meta(p)}</div></article>`,
   B.section(B.img(p.img, { eager: true, decorative: true, sizes: '(max-width: 1200px) 92vw, 1200px' }).replace('<img', '<img class="lead-photo"') + `<div class="prose">${text(p)}</div>`),
   B.section(`${B.head('Keep reading')}<div class="grid cols-3">${[1, 2, 3].map(n => postCard(posts[(i + n) % posts.length])).join('')}</div>`, 'tint')));

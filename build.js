@@ -25,6 +25,22 @@ const footer = url => `
   <p class="f-legal">© 2026 Huzaifa Khan. The projects shown are concepts, created to explain how we work. They do not describe paying clients or real businesses. The people in the photos have no connection with the studio.</p>
 </div></footer>`;
 
+// The full public address of a page, without "index.html" or ".html"
+const address = p => site.origin + site.base + p.url.slice(1).replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+
+// What Google and chat apps show when somebody shares a link. The 404 page stays out of search.
+const sharing = p => (p.absolute ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${address(p)}">
+<meta property="og:type" content="${/\/(blog|guides|case-studies)\/(?!index)/.test(p.url) ? 'article' : 'website'}">
+<meta property="og:site_name" content="Huzaifa Khan">
+<meta property="og:title" content="${p.title.replace(' | Huzaifa Khan', '')}">
+<meta property="og:description" content="${p.desc}">
+<meta property="og:url" content="${address(p)}">
+<meta property="og:image" content="${site.origin}${site.base}images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${site.previewAlt}">
+<meta name="twitter:card" content="summary_large_image">`);
+
 const render = p => {
   const inner = `
 <header class="header">
@@ -54,6 +70,7 @@ ${footer(p.url)}`;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title>
 <meta name="description" content="${p.desc}">
+${sharing(p)}
 <meta name="theme-color" content="${site.themeColor}">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/${site.headingFont}" as="font" type="font/woff2" crossorigin>
@@ -84,4 +101,6 @@ for (const p of pages) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, render(p));
 }
+const listed = pages.filter(p => !p.absolute);
+fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(p => `  <url><loc>${address(p)}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${pages.length} pages`);

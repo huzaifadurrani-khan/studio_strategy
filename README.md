@@ -62,4 +62,8 @@ Upload everything except `src/`, `qa/`, `build.js`, `serve.js` and the `.md` fil
 
 Addresses are shown without `.html`: `services/apps`, not `services/apps.html`. GitHub Pages does this by itself; another host may need a setting for it (often called "clean URLs"). Because of this, open the site with `node serve.js` and not by double-clicking a page.
 
-If the site moves to a domain of its own, change `base` in `src/site.js` to `/` and build again. Only the 404 page depends on it.
+## Search and link previews
+
+`node build.js` also writes `sitemap.xml` and adds a public address, title, description and picture for link previews to every page. The picture is `images/preview.jpg` (1200 x 630).
+
+If the site moves to a domain of its own, change `origin` and `base` in `src/site.js` and build again.

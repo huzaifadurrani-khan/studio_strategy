@@ -3,7 +3,7 @@ const B = require('./blocks');
 const { ul, ol, ticks } = B;
 const { email } = require('./site');
 const CONTACT = '/about/contact.html';
-const page = (url, title, desc, ...parts) => ({ url, title: `${title} | Huzaifa khan`, desc, body: parts.join('\n') });
+const page = (url, title, desc, ...parts) => ({ url, title: `${title} | Huzaifa Khan`, desc, body: parts.join('\n') });
 
 const serviceCards = [
   { icon: 'web', title: 'Websites', text: ['Marketing sites, shops and web apps.', 'Designed in the browser early, so you can try every page on your own phone.'], href: '/services/web.html' },
