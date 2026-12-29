@@ -62,6 +62,7 @@ async page => {
 
   // Contact form: refuses an empty message, then hands a complete one to the email app
   await open(1440, 800, 'no-preference', 'about/contact.html');
+  ok('contact: the address is shown and can be clicked', await page.locator('main a[href^="mailto:"]').evaluate(e => e.getAttribute('href') === 'mailto:' + e.textContent && e.textContent === document.body.dataset.email));
   await page.locator('form .btn').click();
   ok('contact: empty form is refused', await page.locator('#first').evaluate(e => !e.validity.valid && e === document.activeElement));
   await page.fill('#first', 'Test'); await page.fill('#last', 'Visitor & Co'); await page.selectOption('#topic', 'An app'); await page.fill('#message', 'Hello?\nSecond line');

@@ -2,7 +2,7 @@
 
 ## 4.1 – 2026-12-29
 
-- The forms are addressed to the studio's real email.
+- The forms are addressed to the studio's real email, which is also shown on the contact page.
 - Published with GitHub Pages. The 404 page now finds its styles and links there.
 - Addresses no longer end in `.html`. Old links that do still work.
 - Photos on the inner pages load when the site is served from a folder.

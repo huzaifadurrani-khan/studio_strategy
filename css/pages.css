@@ -98,6 +98,7 @@ ol.list { list-style: decimal; }
 
 
 /* Forms */
+.email { display: inline-block; padding-block: 10px; font-weight: 600; overflow-wrap: anywhere; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .wide { grid-column: 1 / -1; }
 label { display: block; margin-bottom: 6px; font-weight: 600; }

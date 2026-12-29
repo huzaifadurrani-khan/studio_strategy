@@ -1,6 +1,7 @@
 // Text of the audience, service, learning, about and legal pages.
 const B = require('./blocks');
 const { ul, ol, ticks } = B;
+const { email } = require('./site');
 const CONTACT = '/about/contact.html';
 const page = (url, title, desc, ...parts) => ({ url, title: `${title} | Huzaifa khan`, desc, body: parts.join('\n') });
 
@@ -261,7 +262,7 @@ const about = [
 
   page(CONTACT, 'Contact', 'Tell us about your project.',
     B.pageTitle('Tell us what you are trying to do', 'You do not need a brief, a budget or the right words. Describe the problem the way you would to a friend.'),
-    B.form({ title: 'Write to us', intro: ['If you are not sure where to start, answer these three questions:', ol('Who is this for?', 'What is hard for them today?', 'Why now?')], subject: 'Project enquiry', topics }),
+    B.form({ title: 'Write to us', intro: ['If you are not sure where to start, answer these three questions:', ol('Who is this for?', 'What is hard for them today?', 'Why now?'), `Prefer your own email? Write to <a class="email" href="mailto:${email}">${email}</a>`], subject: 'Project enquiry', topics }),
     B.icons({ title: 'What happens next', items: [
       { icon: 'mail', title: 'We read it properly', text: 'A person reads your message and answers it. There is no automatic sequence of sales emails.' },
       { icon: 'chat', title: 'We ask a few questions', text: 'By email or on a short call, whichever you prefer. We work online, in any time zone.' },

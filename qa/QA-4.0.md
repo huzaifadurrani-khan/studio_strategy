@@ -16,7 +16,7 @@ Tested in Chromium on Windows, with the site served by `serve.js`.
 
 ## Known issues
 
-- The forms open the visitor's own email app. People without one need another way to write.
+- The forms open the visitor's own email app. People without one can use the address shown on the contact page.
 - The photos are 960 pixels wide, so the largest ones look a little soft on big screens.
 - The inner pages have the same text as the colour-block site. If both sites go online, search engines may show only one of them.
 - There is no `sitemap.xml` yet, because it needs the final web address.
